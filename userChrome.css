@@ -71,7 +71,8 @@
 
     & .zen-media-focus-button .toolbarbutton-icon { transition: opacity .3s ease !important; }
     & .zen-media-card:not(.playing, [media-sharing]) .zen-media-focus-button .toolbarbutton-icon { opacity: .55 !important; }
-    & .zen-media-card.playing:not([muted]) .zen-media-focus-button .toolbarbutton-icon {
+    /* Only under the pointer: a beat running for the whole song kept the compositor drawing every frame. */
+    &:hover .zen-media-card.playing:not([muted]) .zen-media-focus-button .toolbarbutton-icon {
       animation: tab-tweaks-media-beat .9s ease-in-out infinite alternate !important;
     }
 
